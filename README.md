@@ -16,17 +16,15 @@ pip install -r requirements.txt
 
 4) Project structure
 
-.
-├─ quick_call_server.py     # FastAPI app, Twilio routes, WebSocket, orchestration
-├─ transcriber.py           # Whisper model load + transcription
-├─ tts_service.py           # Coqui TTS service + 8kHz conversion
-├─ llm_client.py            # Ollama client (Gemma 3)
-├─ transcript.py            # (optional) offline pipeline demo
-├─ static/
-│  └─ demo.html             # Live monitor UI (avatars + history)
-├─ generated_audio/         # Output WAV files (created at runtime; ignored by git)
-├─ requirements.txt
-└─ .gitignore
+quick_call_server.py     # FastAPI app, Twilio routes, WebSocket, orchestration
+transcriber.py           # Whisper model load + transcription
+tts_service.py           # Coqui TTS service + 8kHz conversion
+llm_client.py            # Ollama client (Gemma 3)
+transcript.py            # (optional) offline pipeline demo
+static/demo.html         # Live monitor UI (avatars + history)
+generated_audio/         # Output WAV files (created at runtime; ignored by git)
+requirements.txt
+.gitignore
 
 
 5) Commands to run the project
