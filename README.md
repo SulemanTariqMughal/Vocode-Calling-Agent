@@ -14,20 +14,7 @@ python -m venv venv
 pip install -r requirements.txt
 
 
-4) Project structure
-
-quick_call_server.py     # FastAPI app, Twilio routes, WebSocket, orchestration
-transcriber.py           # Whisper model load + transcription
-tts_service.py           # Coqui TTS service + 8kHz conversion
-llm_client.py            # Ollama client (Gemma 3)
-transcript.py            # (optional) offline pipeline demo
-static/demo.html         # Live monitor UI (avatars + history)
-generated_audio/         # Output WAV files (created at runtime; ignored by git)
-requirements.txt
-.gitignore
-
-
-5) Commands to run the project
+4) Commands to run the project
 Start the FastAPI server:
 ```bash
 uvicorn quick_call_server:app --host 0.0.0.0 --port 8000
