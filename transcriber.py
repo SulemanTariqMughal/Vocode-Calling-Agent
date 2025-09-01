@@ -1,12 +1,18 @@
-from vocode.streaming.transcriber.base_transcriber import BaseTranscriber
-import numpy as np
+import whisper
 
-class WhisperTranscriber(BaseTranscriber):
-    def __init__(self, model):
-        self.model = model
+# Load Whisper model once
+model_whisper = whisper.load_model("base")
 
-    async def transcribe(self, chunk):
-        # Convert audio chunk to numpy array (mono)
-        audio_data = np.frombuffer(chunk, np.int16).astype(np.float32) / 32768.0
-        text = transcription(audio_data, self.model)
-        return text
+def transcription(audio, model=model_whisper):
+    audio = whisper.pad_or_trim(audio)
+    mel = whisper.log_mel_spectrogram(audio).to(model.device)
+
+    try:
+        _, probs = model.detect_language(mel)
+        print(f"Detected language: {max(probs, key=probs.get)}")
+    except Exception as e:
+        print(f"Language detection failed: {e}")
+
+    options = whisper.DecodingOptions(fp16=False)
+    result = whisper.decode(model, mel, options)
+    return (result.text or "").strip()
