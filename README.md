@@ -1,5 +1,6 @@
 # PatientLinkAI – Voice Agent (Quick Start)
 
+
 1) Clone the repository
 git clone https://git.stella-apps.com/stella/Stella-PatientLinkAI.git
 cd Stella-PatientLinkAI
@@ -8,6 +9,7 @@ cd Stella-PatientLinkAI
 2) Create and activate a virtual environment
 python -m venv venv
 .venv\Scripts\Activate.ps1
+Python version: 3.11.5
 
 
 3) Install dependencies
