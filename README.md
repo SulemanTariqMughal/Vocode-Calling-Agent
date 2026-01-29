@@ -31,5 +31,3 @@ Vocode Calling Agent is a Python-based project designed to facilitate automated 
 - `transcript.py` - Manages call transcripts
 - `requirements.txt` - Python dependencies
 
-## License
-MIT License (or specify your license)
